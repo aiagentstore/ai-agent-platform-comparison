@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Scope · Always-on AI agent platform comparison</title>
+<meta name="description" content="Compare always-on AI agents for recurring work, websites, approvals and team delegation. Explore a 3D chart and verify the evidence behind every selection.">
+<meta name="theme-color" content="#0c0d16">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0d16;--line:#ffffff1a;--text:#f4f3fc;--soft:#abaec7;--mint:#8ff2d7;--iris:#b59aff;--gold:#ffbf78;--tones:#1b1d2c;font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;background:radial-gradient(ellipse at 45% 20%,#201d394f,transparent 58%);min-height:100vh}
+[hidden]{display:none!important}
+button,input,select{cursor:pointer;color:inherit;font:inherit}
+button,select{border:none;background:none;padding:0;border-radius:9px;font-weight:550}
+button:hover,a:hover{color:white;filter:brightness(1.16)}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+a,aside button,footer button,#download{color:var(--mint);text-underline-offset:3px}
+button:active{transform:translateY(1px)}
+header,.brand,.tools,nav,.intro,.spread,footer,.legend,.legend span,footer span{display:flex;align-items:center}
+header,footer,.intro,.spread{justify-content:space-between}
+header{height:74px;padding:0 3.2vw;border-bottom:1px solid var(--line);background:#0e0e19}
+.brand{font-size:22px;gap:10px;font-weight:730;letter-spacing:-.9px}
+nav{position:absolute;left:50%;transform:translateX(-50%);border-radius:11px;background:var(--tones);padding:4px}
+nav button,.tools button,.bright,.outline{padding:9px 17px;font-size:13px;color:var(--soft)}
+nav button[aria-pressed=true]{background:#393457;color:white}
+.tools{gap:10px}
+button.bright{background:var(--mint);color:#082721}
+main{width:min(94%,1650px);margin:auto}
+.intro{padding:29px 0 23px;align-items:end;gap:16px}
+.introRight,footer,.hint,.muted,.legend,#center,aside button,.sub{color:var(--soft);font-size:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.4vw,39px);line-height:1.15;letter-spacing:-1.3px;font-weight:640}
+.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:700;color:var(--mint);margin-bottom:9px}
+h2,label{font-size:15px;font-weight:630;letter-spacing:-.28px}
+h3{font-size:21px;letter-spacing:-.6px}
+p{color:#c3c4d7;font-size:13px}
+.layout{display:grid;grid-template-columns:clamp(232px,19vw,294px) minmax(0,1fr) clamp(270px,22vw,340px);gap:14px}
+aside,article,section,dialog{background:#131421;border:1px solid var(--line);border-radius:19px;min-width:0}
+aside,article,#grid{padding:clamp(15px,1.42vw,24px)}
+select{width:100%;padding:11px 9px;margin:12px 0 9px;border:1px solid #ffffff25;background:#212237;color:white;font-size:14px;text-overflow:ellipsis}
+#description{margin-bottom:20px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 20px}
+#chips button{font-size:12px;padding:4px 8px;color:#ddd5ff;background:#26233d;border:1px solid #b39afb21;display:flex;align-items:center;gap:6px;text-align:left}
+#chips span{color:var(--iris)}
+#weights{border-top:1px solid var(--line);padding:18px 0 8px}
+#weights label{margin-top:13px;font-size:13px;font-weight:510}
+input[type=range]{accent-color:var(--tone);height:5px;margin:12px 0;width:100%;display:block}
+output{color:var(--tone);font-variant-numeric:tabular-nums}
+#scene{display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#282249 0,#17172d 42%,#10111e 77%)}
+.stageHead{padding:20px 21px 0}
+.legend{gap:14px;flex-wrap:wrap;margin-top:8px}
+.legend span{gap:6px}
+i{border-radius:3px;background:var(--tone);width:9px;height:9px;display:inline-block;box-shadow:0 0 10px var(--tone)}
+#plot{width:100%;min-height:338px;flex:auto;height:350px;touch-action:none;cursor:grab}
+#plot:active{cursor:grabbing}
+#plot g[data-id]{cursor:pointer}
+#plot g[data-id]:hover{filter:brightness(1.38)}
+.hint{text-align:center;margin:0 0 14px}
+#rank{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0 16px 16px}
+#rank button{display:grid;align-items:center;grid-template-columns:17px minmax(0,1fr) auto;gap:6px;font-size:13px;text-align:left;padding:7px 9px;border:1px solid transparent}
+#rank button:hover,#rank button[aria-pressed=true]{background:#252640;border-color:#938bea75}
+#rank b{font-size:11px;color:var(--soft)}
+#rank span{color:var(--mint);font-size:12px}
+#rank .dim{color:#bdc0d6}
+#card{background:linear-gradient(155deg,#1d2232,#131421 38%);border-color:#90f3d731}
+#card h3{margin:6px 0 10px;font-size:24px}
+#card h2{margin:15px 0 7px}
+#card .check,.fact{display:flex;gap:9px;width:100%;align-items:center;font-size:13px;padding:4px 0;text-align:left}
+.check span{margin-left:auto;color:var(--soft);font-size:11px}
+.good{color:var(--mint)}
+.gap{color:var(--gold)}
+.check b{width:13px}
+.offer{margin:16px 0;padding:13px;border-radius:11px;background:#ffffff08;border:1px solid var(--line)}
+.offer strong{color:var(--mint)}
+.offer p{font-size:12.5px;margin-top:6px}
+#card .bright,#card .outline{width:100%;margin-top:10px}
+#card .outline,.outline{border:1px solid #ffffff24;color:var(--text)}
+footer{gap:16px;padding:20px 0;flex-wrap:wrap}
+footer span{gap:12px;flex-wrap:wrap}
+dialog{background:#181927;padding:28px;color:inherit;width:min(670px,95vw);max-height:88dvh}
+dialog::backdrop{background:#060611c9;backdrop-filter:blur(7px)}
+#close{float:right;width:30px;font-size:22px}
+#body h3{margin:0 28px 14px 0}
+#body p,#body h2,#body .bright{margin:12px 0}
+#body label{font-size:14px;display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
+#body input{accent-color:var(--mint)}
+#body a,.fact{font-size:13px;margin:6px 10px 6px 0}
+#body select{width:auto;max-width:100%}
+#grid{grid-column:2/-1}
+#grid p{margin:10px 0}
+.scroll{overflow:auto;max-height:64vh}
+table{width:100%;border-spacing:0;font-size:13px}
+td,th{padding:7px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th,td:first-child{background:#191b2b}
+thead th{position:sticky;top:0;z-index:2}
+.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;min-width:142px}
+.scroll th:first-child{z-index:3}
+.scroll td:not(:first-child){text-align:center}
+.scroll th:not(:first-child){min-width:94px;text-align:center}
+td button{min-width:36px;font-size:15px}
+#body table{table-layout:fixed}
+#body th:first-child{width:26%}
+#body td,#body th{overflow-wrap:anywhere}
+#body td a{margin:0}
+@media(max-width:1130px){.layout{grid-template-columns:232px minmax(0,1fr)}#card{grid-column:1/-1;columns:2;column-gap:35px}#card>*{break-inside:avoid}#grid{grid-column:2}}
+@media(max-width:760px){header{height:auto;flex-wrap:wrap;gap:12px;padding:13px 4vw}nav{position:static;transform:none;width:100%;order:3}nav button{flex:1}.brand{font-size:19px}.tools button{padding:8px 11px}#method{display:none}.intro{display:block;padding:20px 0 14px}.introRight{margin-top:10px}.layout{grid-template-columns:100%;gap:10px}#grid,#card{grid-column:1;columns:auto}#plot{min-height:285px;height:78vw;max-height:405px}#rank{margin:0 10px 12px;gap:1px}#rank button{font-size:12px;gap:4px;padding:6px 3px;grid-template-columns:14px minmax(0,1fr) auto}.legend{gap:10px;font-size:11px}.stageHead{padding:14px 12px 0}#weights{padding:9px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#weights h2{display:none}#weights label{font-size:12px;margin:0;min-height:36px;gap:5px}#weights>div{min-width:0}#chips,#description{margin:6px 0 10px}#chips button{padding:3px 6px}aside .muted{margin-top:7px}dialog{padding:18px}#body td,#body th,#body td a{font-size:12px;padding:5px 3px}.hint{margin-bottom:6px}}
+@media(max-width:390px){#rank button{font-size:11px}#rank span{font-size:10px}.legend{font-size:10px}#center{font-size:11px}}
+#rank button:has(small){grid-template-columns:16px minmax(0,1fr) auto auto}
+#rank small{color:#abaec7;font-size:11px}
+#rank strong{font-weight:550}
+@media(max-width:600px){#rank button:has(small){grid-template-columns:15px minmax(0,1fr) auto}#rank small{display:none}}
+.estimate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.estimate>div{border:1px solid var(--line);border-radius:11px;padding:12px}
+#body .estimate label{font-size:12px;justify-content:space-between}
+.estimate input{background:#0e101d;border:1px solid var(--line);border-radius:6px;max-width:48%;min-width:0;padding:6px;color:white;cursor:text}
+@media(max-width:550px){#body .estimate label{display:block}.estimate input{display:block;max-width:100%;width:100%}.estimate{gap:5px}}
+#plot text{pointer-events:none;user-select:none}
+</style></head>
+<body><header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#ad9aff" d="M2 23 18 14 34 23 18 32Z"/><path fill="#7560ef" stroke="#0c0d16" stroke-width="1.8" d="M2 17 18 8 34 17 18 26Z"/><path fill="#97f5de" stroke="#0c0d16" stroke-width="1.8" d="M2 11 18 2 34 11 18 20Z"/></svg>Agent Scope</div>
+<nav><button id="map">3D map</button><button id="table">Evidence</button></nav>
+<div class="tools"><button id="method">How it works</button><button id="copy" class="bright">Copy view ↗</button></div></header>
+<main><div class="intro"><div><div class="eyebrow">Always-on AI agents &nbsp; / &nbsp; Platform comparison</div><h1>What do you want to delegate?</h1></div>
+<div class="introRight" id="stamp"></div></div>
+<div class="layout"><aside>
+<div class="spread"><label for="job">Your task</label><button id="reset">Reset</button></div>
+<select id="job"></select><p id="description"></p>
+<div class="spread"><h2>Must-haves</h2><button id="edit">Edit</button></div><div id="chips"></div>
+<div id="weights"><h2>Priorities</h2></div>
+<p class="muted">Must-haves sort first. Sliders break ties using documented coverage.</p>
+</aside>
+<section id="scene">
+<div class="stageHead"><div class="spread"><h2 id="summary" aria-live="polite"></h2><button id="center" title="Reset rotation">↺ &nbsp;Reset view</button></div>
+<div class="legend"></div></div>
+<svg id="plot" role="group" aria-label="Rotate the chart by dragging or using the arrow keys. Select a platform to inspect it." tabindex="0"></svg>
+<div class="hint">Drag to rotate &nbsp; · &nbsp; Select a column to inspect</div>
+<div id="rank" aria-label="Ranked shortlist"></div>
+</section>
+<article id="card"></article>
+<section id="grid" hidden><div class="spread"><h2>Evidence by platform</h2><button id="download">Download data ↓</button></div><p>Select a checkmark for the source and explanation. A dash means unverified.</p><div class="scroll"></div></section>
+</div>
+<footer><span>By AI Agent Store, maker of AI Agent Teams · <button id="about">Method &amp; limits</button></span><span><button id="test">Try the task</button><button id="export">Download JSON ↓</button></span></footer>
+</main>
+<dialog><button id="close" aria-label="Close dialog">×</button><div id="body"></div></dialog>
+<script type="module">const data={"schema":1,"reviewed":"2026-12-25","groups":[{"label":"Independent work","keys":{"away":"Background work","repeat":"Recurring schedule","notice":"Proactive alerts or ideas","event":"Event-triggered runs","memory":"Persistent context","approve":"Pause for a decision"}},{"label":"Tool access","keys":{"web":"Operate a browser","login":"Use signed-in sites","takeover":"Hand browser to user","local":"Use your local device","mobile":"Manage from phone","voice":"Two-way voice"}},{"label":"Team operations","keys":{"channel":"Work in a team chat","shared":"Shared agent access","route":"Agent handoffs","lead":"Agent reviews peer work","block":"Owner blocker queue","digest":"Agent conversation digest"}}],"extras":{"m365":"Microsoft 365 documents","google":"Gmail and Calendar","whatsapp":"WhatsApp","free":"Free entry"},"jobs":[["team","Run an agent team","Delegate research to a specialist and catch missed handoffs.","away repeat route lead block digest",[3,2,5],"Ask a lead to assign a sample price check to a researcher. Withhold the currency. Who asks for it, and can you trace the handoff the next morning?"],["watch","Watch for new leads","React to an incoming message without polling manually.","away event approve channel",[5,1,2],"Send one synthetic lead into a test channel. Check the trigger, duplicate handling and the draft before sending."],["desk","Work across sites","Handle sign-in or verification in a browser you control.","web login takeover local",[2,5,0],"Use a test portal on your computer. Have the agent draft an update and pause before saving. Close the laptop and note which steps stop."],["morning","Brief me on the go","Catch conflicts and hear a summary before a meeting.","notice mobile voice google free",[5,4,0],"Add a fake calendar conflict and a test email. Ask for a voice update from your phone. Verify times and missing information."],["office","Prepare a Microsoft 365 report","Turn a weekly brief into a draft for Teams.","repeat m365 channel approve",[4,1,3],"Use a test document to create a slide and draft a Teams update. Check that sharing waits for your approval."],["personal","Handle errands in WhatsApp","Research a purchase and wait for permission to proceed.","away whatsapp web approve free",[4,3,0],"Request two options from a sample catalog via WhatsApp. Check the prices and decline the simulated purchase."],["open","Explore all platforms","Adjust the weights to suit your workflow.","",[3,3,3],"Pick one workflow, define the expected output and record every manual intervention."]],"platforms":[{"id":"teams","name":"AI Agent Teams","sources":["https://aiagentstore.ai/agent-teams/business","https://aiagentstore.ai/agent-teams/business/features"],"plan":"$199/mo · Starter","terms":"Weekly AI, voice and proxy allowance on one computer. Example of 10+ light-duty agents. Browser work lowers concurrency. Optional top-ups.","why":"A lead can assign work and check results. Ask Voice Manager what changed or listen to a briefing. Private Observers summarize agent conversations daily.","caveat":"Set permissions and schedules first. Account manager can handle routine operations. Review which decisions still require you.","proof":{"away":[0,"Hosted agents work with the laptop shut."],"repeat":[1,"Configure recurring work in the agent runtime."],"notice":[0,"Observers flag risks and decisions for attention."],"memory":[1,"Files and native memory persist between runs."],"approve":[1,"Agents can raise blockers for owner decisions. Define escalation rules."],"web":[1,"The live desktop exposes a working browser."],"login":[1,"Set up accounts in a persistent browser profile."],"takeover":[1,"Take exclusive control of the live browser."],"mobile":[1,"Android app and mobile web. iOS app planned."],"voice":[1,"Speak with agents or request an account briefing from Voice Manager."],"shared":[1,"Workspace members can manage agents with shared access."],"route":[1,"Agents can message peers and update shared tasks."],"lead":[1,"Assign a lead to coordinate specialists and check results."],"block":[1,"Review, comment on and resolve owner blockers in one queue."],"digest":[0,"Private Observers summarize manager conversations and decisions daily."],"channel":[1,"Connect Slack through supported native channel settings."],"whatsapp":[1,"Connect a supported WhatsApp account."]},"exampleUsd":199},{"id":"dots","name":"OpenAI Dots","sources":["https://openai.com/index/introducing-dots/","https://help.openai.com/en/articles/20001530-getting-started-with-your-dot","https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"],"plan":"$20/mo · ChatGPT Plus","terms":"One personal assistant example. Included within plan limits. Check rollout and shared tool usage.","why":"Follow an ongoing project from ChatGPT, Slack or Teams. A dot can turn an overlooked follow-up into a draft and ask before sending.","caveat":"Website access on the cloud computer needs separate sign-in. A task moved to a local computer can depend on that device.","proof":{"away":[1,"Work continues between conversations."],"repeat":[1,"Recurring checks appear in Activity."],"notice":[0,"Dots can surface overlooked work without a prompt."],"memory":[1,"The dot draws on ChatGPT memory and feedback."],"approve":[1,"Give instructions to hold drafts for approval."],"web":[0,"A cloud computer includes its own browser."],"login":[1,"Sign in inside the cloud browser."],"takeover":[1,"Take control to complete site verification."],"local":[1,"Grant and revoke access to a connected computer."],"mobile":[1,"Inspect running tasks on iOS and Android."],"voice":[0,"Call your dot to discuss work."],"channel":[0,"Reach your dot in Slack or Teams."],"google":[1,"Connect Gmail for inbox work and Google Calendar for meetings."]},"exampleUsd":20},{"id":"duet","name":"Claude Duet","sources":["https://claude.com/product/claude-duet","https://claude.com/pricing","https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"],"plan":"$20/mo · Claude Pro","terms":"Included with Pro when billed monthly. Background work draws from plan limits. Check region and enterprise beta access.","why":"Useful for catching commitments in busy channels. Claude can use your signed-in Chrome browser and prepare a reply or spreadsheet while you are away.","caveat":"Voice messages are documented. Confirm live voice support and the approval policy for scheduled tasks. Some can proceed without asking again.","proof":{"away":[0,"Claude can continue after you close the app."],"repeat":[0,"Duet supports scheduled work with specific approval caveats."],"notice":[0,"Flags missing follow-ups across channels."],"memory":[0,"Persistent memory carries feedback between projects."],"approve":[0,"Sensitive messages and payments can prompt for review."],"web":[0,"Duet operates a cloud computer and browser."],"login":[0,"With permission it uses signed-in Chrome sessions."],"takeover":[0,"You can step in to finish browser work."],"local":[0,"Can switch to your Chrome browser with permission. Check laptop availability."],"mobile":[0,"Duet is supported on Android and iOS."],"channel":[0,"Read Slack updates and draft follow-ups in chat."],"google":[2,"Gmail and Google Calendar are available connectors."]},"exampleUsd":20},{"id":"grok","name":"Grok Bot","sources":["https://grok.com/help/products-and-models/what-is-grok-bot","https://docs.grok.com/grok-bot/how-grok-bot-works","https://docs.grok.com/grok-bot/mobile","https://docs.grok.com/grok-bot/get-started","https://docs.grok.com/grok-bot/initiative","https://docs.grok.com/grok-bot/overview"],"plan":"Eligible paid seat","terms":"X Premium, Super or Ultra include Bot. Check legacy account links, seat limits and extra usage. Several bots share one computer.","why":"Turn a new email or GitHub event into a routine and hand work between bots. A team can direct a shared bot.","caveat":"Bots share browser logins and files. Check that sharing is appropriate for every workspace member and bot.","proof":{"away":[1,"Bots work on a persistent cloud computer."],"repeat":[0,"Schedule recurring routines."],"notice":[4,"The primary bot suggests tasks and workflow changes."],"event":[0,"Slack, Gmail and GitHub events can trigger routines."],"memory":[1,"Each bot maintains rules, memory and a work log."],"approve":[1,"Review cards can hold actions until approved."],"web":[1,"Bots operate browser windows on the cloud computer."],"login":[1,"The cloud computer retains logins across bots."],"takeover":[1,"Take control for sign-in and return the session."],"mobile":[2,"Manage work and receive notifications on Android and iPhone."],"voice":[2,"Start live voice chat with a bot."],"channel":[0,"Slack connects to routines."],"shared":[0,"Teammates can direct a shared bot."],"route":[0,"Bots can hand work to other bots."],"google":[5,"Gmail and Google Calendar are listed integrations."],"lead":[5,"A third bot can review work passed between specialists before human approval."]},"exampleUsd":null},{"id":"gemini","name":"Gemini agent","sources":["https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/","https://support.google.com/gemini/answer/19051148?hl=en"],"plan":"Free entry · personal","terms":"The new agent requires an eligible adult personal Google account and connected Workspace. Listed rollout covers US, Canada, Australia and South Korea. Check limits.","why":"Find conflicts across Gmail and Calendar, then use Gemini Live to adjust the plan from your phone.","caveat":"Work and school accounts are excluded from this experience. Some actions, including purchases, have narrower regional availability.","proof":{"away":[1,"Delegate a research task while continuing another chat."],"repeat":[1,"Manage recurring schedules from the ongoing chat."],"notice":[1,"The morning briefing flags conflicts and changes."],"memory":[1,"The ongoing conversation uses history and Gemini Memory."],"approve":[0,"Confirm important actions by voice or tap."],"web":[0,"Web tasks run on a cloud virtual machine."],"login":[1,"Approve stored credentials or sign in manually."],"takeover":[1,"Take over when a site needs you."],"mobile":[1,"Available on Android and iOS in supported markets."],"voice":[1,"Talk through plans and existing tasks in Live."],"google":[1,"Morning updates use Gmail and Google Calendar."],"free":[0,"Free access in eligible regions."]},"exampleUsd":0},{"id":"muse","name":"Meta Muse","sources":["https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/","https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/","https://muse.ai/business","https://muse.ai/"],"plan":"Free entry · optional plans","terms":"Includes starter use with paid options for more usage. Check feature availability by country and account.","why":"Start in WhatsApp and let Muse follow a purchase or refund in its own browser. It can return for approval after the app closes.","caveat":"Business schedules and connectors require their own setup. Check that the exact retailer and region are supported.","proof":{"away":[0,"Can keep working after you close the app."],"repeat":[2,"Small Business advertises scheduled monitoring tasks."],"notice":[1,"Suggests ideas based on ongoing goals."],"memory":[0,"Preferences carry between the app and WhatsApp."],"approve":[0,"Purchases and outgoing email require approval."],"web":[1,"A dedicated virtual machine opens pages and fills forms."],"login":[1,"The browser can use stored credentials."],"mobile":[0,"Follow tasks in the Muse app or WhatsApp."],"whatsapp":[0,"Use the same agent in WhatsApp."],"free":[0,"Free use with optional subscriptions."],"takeover":[3,"Step into the agent’s virtual browser while it works."],"voice":[3,"Use voice mode with Muse."]},"exampleUsd":0},{"id":"cowork","name":"Copilot Cowork","sources":["https://learn.microsoft.com/en-us/copilot/microsoft-365/cowork/cowork-faq","https://learn.microsoft.com/copilot/cowork/","https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-access","https://learn.microsoft.com/copilot/microsoft-365/cowork/use-cowork","https://learn.microsoft.com/copilot/cowork/cowork-local-browser"],"plan":"Organization billing","terms":"Check the tenant’s Cowork spending policy, credits and admin approval. A generic Copilot seat price can omit usage charges.","why":"Turn a scheduled brief into a PowerPoint draft or Teams message using the organization’s documents.","caveat":"Voice input is available in supported browsers. Confirm admin access, credits and device requirements for local Edge automation.","proof":{"away":[0,"Automations can run prompts without a manual start."],"repeat":[0,"Create and pause recurring prompts."],"event":[0,"Event-driven automations can react to incoming messages."],"memory":[0,"Persistent custom instructions apply across tasks."],"approve":[3,"Review the draft and decide on an approval card."],"mobile":[0,"Use the Copilot app on Android and iOS."],"channel":[0,"Prepare and post messages in Microsoft Teams."],"m365":[0,"Create Word, Excel and PowerPoint documents."],"takeover":[4,"Cowork can show the Edge tab and wait for you to finish a step."],"local":[4,"Use Edge on your device with admin permission."],"web":[4,"Browser automation uses a local Edge tab."],"login":[4,"Use existing site logins in Edge."]},"exampleUsd":null}],"runs":[]}
+function evaluate(data, needs, weights) {
+  const scale=weights.reduce((sum,n)=>sum+n,0)
+  return data.platforms.map(p=>{
+    const counts=data.groups.map(group=>Object.keys(group.keys).filter(key=>p.proof[key]).length)
+    const points=counts.reduce((sum,n,i)=>sum+n*weights[i]/Object.keys(data.groups[i].keys).length,0)
+    const gaps=needs.filter(key=>!p.proof[key])
+    return {...p,counts,gaps,score:scale?Math.round(points*100/scale):null}
+  }).sort((a,b)=>a.gaps.length-b.gaps.length || b.score-a.score || a.name.localeCompare(b.name,'en'))
+}
+function readState(data,hash) {
+  const q=new URLSearchParams(hash.replace(/^#/,''))
+  const job=data.jobs.find(j=>j[0]===q.get('job'))||data.jobs[0]
+  const allowed=Object.assign({},...data.groups.map(g=>g.keys),data.extras)
+  const needs=[...new Set((q.get('need')??job[3]).split(/[, ]/).filter(k=>Object.hasOwn(allowed,k)))]
+  const weights=/^[0-5]{3}$/.test(q.get('w'))?[...q.get('w')].map(Number):[...job[4]]
+  const rows=evaluate(data,needs,weights)
+  const id=rows.find(p=>p.id===q.get('pick'))?.id??rows[0].id
+  const other=rows.find(p=>p.id!==id&&p.id===q.get('vs'))?.id??rows.find(p=>p.id!==id).id
+  return {job:job[0],needs,weights,id,other,view:q.get('tab')==='table'?'table':'map'}
+}
+function encodeState(s) {
+  return '#'+new URLSearchParams({job:s.job,need:s.needs.join(','),w:s.weights.join(''),pick:s.id,vs:s.other,tab:s.view})
+}
+
+function costEstimate(rate,units,extra){
+  if([rate,units,extra].some(x=>x==null||String(x).trim()===''||!Number.isFinite(Number(x))||Number(x)<0))return null
+  if(!Number.isSafeInteger(Number(units))||Number(units)<1)return null
+  const month=Number(rate)*Number(units)+Number(extra)
+  return Number.isFinite(month)?{month,day:month/30}:null
+}
+
+const $=q=>document.querySelector(q)
+const tones=['#90ffe0','#bc9dff','#ffb667']
+const names=Object.assign({},...data.groups.map(g=>g.keys),data.extras)
+const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const body=$('#body'),modal=$('dialog')
+let state=readState(data,location.hash),rows
+const job=()=>data.jobs.find(j=>j[0]===state.job)
+const current=()=>rows.find(p=>p.id===state.id)
+function add(parent,tag,text='',cls=''){
+  const node=document.createElement(tag)
+  node.textContent=text
+  node.className=cls
+  parent.append(node)
+  return node
+}
+function button(parent,text,fn,cls=''){
+  const node=add(parent,'button',text,cls)
+  node.onclick=fn
+  return node
+}
+function source(parent,p,i,label){
+  const a=add(parent,'a',label+' ↗')
+  a.href=p.sources[i]
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+}
+function dialog(title){
+  body.replaceChildren()
+  add(body,'h3',title)
+  if(!modal.open)modal.showModal()
+  modal.scrollTop=0
+}
+$('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
+function evidence(p,k){
+  dialog(names[k])
+  add(body,'h2',p.name)
+  const proof=p.proof[k]
+  if(proof){
+    add(body,'p',proof[1])
+    source(body,p,proof[0],'Read vendor documentation')
+  }else add(body,'p','Unverified for this product. Ask the vendor for a demonstration on your plan before relying on this step.')
+  add(body,'p','Reviewed '+data.reviewed+' · Documentation only. Test your own account, permissions and workload.')
+}
+function chooseJob(value){
+  state=readState(data,'#job='+value+'&tab='+state.view)
+  render()
+}
+function pick(id){
+  if(state.other===id)state.other=state.id
+  state.id=id
+  render()
+  if(innerWidth<=760)$('#card').scrollIntoView({block:'nearest'})
+}
+function edit(){
+  dialog('What must your agent do?')
+  add(body,'p','Choose any combination. A platform with fewer unverified requirements appears first.')
+  const boxes=[]
+  for(const g of [...data.groups,{label:'Specific needs',keys:data.extras}]){
+    add(body,'h2',g.label)
+    for(const [key,text] of Object.entries(g.keys)){
+      const label=add(body,'label')
+      const box=add(label,'input')
+      box.type='checkbox';box.value=key;box.checked=state.needs.includes(key)
+      label.append(text)
+      boxes.push(box)
+    }
+  }
+  button(body,'Apply requirements',()=>{
+    state.needs=boxes.filter(b=>b.checked).map(b=>b.value)
+    modal.close()
+    render(true)
+  },'bright')
+}
+function setup(){
+  $('#stamp').textContent=data.platforms.length+' platforms · Vendor docs reviewed '+data.reviewed
+  for(const j of data.jobs)add($('#job'),'option',j[1]).value=j[0]
+  $('#job').onchange=e=>chooseJob(e.target.value)
+  $('#edit').onclick=edit
+  $('#reset').onclick=()=>chooseJob(state.job)
+  data.groups.forEach((g,i)=>{
+    const word=add($('.legend'),'span')
+    word.style.setProperty('--tone',tones[i])
+    add(word,'i')
+    word.append(g.label)
+    const wrap=add($('#weights'),'div')
+    wrap.style.setProperty('--tone',tones[i])
+    const label=add(wrap,'label',g.label,'spread')
+    const slider=add(wrap,'input')
+    slider.type='range';slider.min=0;slider.max=5
+    label.htmlFor=slider.id='w'+i
+    const output=add(label,'output')
+    output.id='out'+i
+    slider.oninput=()=>{state.weights[i]=Number(slider.value);render(true)}
+  })
+  for(const view of ['map','table'])$('#'+view).onclick=()=>{state.view=view;render()}
+  $('#method').onclick=$('#about').onclick=method
+  $('#test').onclick=trial
+  $('#export').onclick=$('#download').onclick=()=>save('platforms.json',data)
+  $('#copy').onclick=async()=>{
+    const local=location.protocol==='file:'
+    const url=local?location.hash:location.href
+    try{
+      await navigator.clipboard.writeText(url)
+      $('#copy').textContent='Copied ✓'
+      setTimeout(()=>$('#copy').textContent='Copy view ↗',1800)
+    }catch{window.prompt('Copy this view',url)}
+    if(location.protocol==='file:'){
+      dialog('Local preview')
+      add(body,'p','Append this fragment to another copy of the HTML file to restore the same view.')
+      const input=add(body,'input')
+      input.style.width='100%';input.value=location.hash;input.readOnly=true;input.select()
+    }
+  }
+  window.onhashchange=()=>{state=readState(data,location.hash);render()}
+}
+function save(name,value){
+  const a=document.createElement('a')
+  a.download=name
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}))
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function render(best=false){
+  rows=evaluate(data,state.needs,state.weights)
+  if(best){state.id=rows[0].id;state.other=rows[1].id}
+  history.replaceState(null,'',encodeState(state))
+  $('#job').value=state.job
+  $('#description').textContent=job()[2]
+  const chips=$('#chips')
+  chips.replaceChildren()
+  for(const k of state.needs){
+    const tag=button(chips,names[k],()=>{state.needs=state.needs.filter(v=>v!==k);render(true)})
+    tag.setAttribute('aria-label','Remove '+names[k])
+    add(tag,'span','×')
+  }
+  if(!state.needs.length)button(chips,'+ Add requirements',edit)
+  state.weights.forEach((n,i)=>{$('#w'+i).value=n;$('#out'+i).textContent=n})
+  const grid=state.view==='table'
+  $('#grid').hidden=grid===false
+  $('#scene').hidden=$('#card').hidden=grid
+  $('#map').setAttribute('aria-pressed',!grid)
+  $('#table').setAttribute('aria-pressed',grid)
+  if(grid){matrix();return}
+  const total=state.needs.length,hit=rows.filter(p=>!p.gaps.length).length
+  $('#summary').textContent=total?(hit?hit+' of '+rows.length+' with all '+total+' documented':'Closest match · '+(total-rows[0].gaps.length)+' of '+total):'Weighted coverage'
+  const rank=$('#rank')
+  rank.replaceChildren()
+  rows.forEach((p,i)=>{
+    const btn=button(rank,'',()=>pick(p.id))
+    btn.setAttribute('aria-pressed',p.id===state.id)
+    add(btn,'b',String(i+1).padStart(2,'0'))
+    add(btn,'strong',p.name)
+    if(total&&p.score!==null)add(btn,'small',p.score+'%')
+    add(btn,'span',total?(total-p.gaps.length)+'/'+total:p.score===null?'—':p.score+'%',p.gaps.length?'dim':'')
+  })
+  card()
+  paint()
+}
+function card(){
+  const p=current(),wrap=$('#card')
+  wrap.replaceChildren()
+  const top=add(wrap,'div','','spread')
+  add(top,'div',p.id==='teams'?'Publisher’s platform':'Selected platform','eyebrow')
+  const score=button(top,p.score===null?'No weights':p.score+'% weighted',method,'sub')
+  score.title='How priorities affect the ranking'
+  add(wrap,'h3',p.name)
+  add(wrap,'p',p.why)
+  add(wrap,'h2',state.needs.length?'Your requirements':'Category coverage')
+  for(const k of state.needs){
+    const ok=!!p.proof[k],b=button(wrap,'',()=>evidence(p,k),'check')
+    add(b,'b',ok?'✓':'?',ok?'good':'gap')
+    b.append(names[k])
+    add(b,'span',ok?'Source ↗':'Check')
+  }
+  if(!state.needs.length)data.groups.forEach((g,i)=>add(wrap,'p',g.label+' · '+p.counts[i]+'/6'))
+  const offer=add(wrap,'div','','offer')
+  add(offer,'strong',p.plan);add(offer,'p',p.terms)
+  button(offer,'Plan sources ↗',()=>sources(p),'sub')
+  add(wrap,'p',p.caveat)
+  button(wrap,'Compare side by side',pair,'bright')
+  button(wrap,'Try this task ↗',trial,'outline')
+}
+function sources(p){
+  dialog(p.name)
+  add(body,'h2',p.plan)
+  for(const t of [p.terms,p.caveat])add(body,'p',t)
+  p.sources.forEach((url,i)=>source(add(body,'p'),p,i,new URL(url).hostname+' · '+decodeURIComponent(url.split('/').filter(Boolean).pop().split('?')[0]).replaceAll('-',' ')))
+}
+function matrix(){
+  const wrap=$('.scroll')
+  const offsets=[wrap.scrollLeft,wrap.scrollTop]
+  wrap.replaceChildren()
+  const table=add(wrap,'table'),head=add(add(table,'thead'),'tr')
+  add(head,'th','Requirement')
+  for(const p of rows)button(add(head,'th'),p.name,()=>{state.view='map';pick(p.id)})
+  const tbody=add(table,'tbody')
+  for(const label of ['Must-haves','Weighted','Access']){
+    const tr=add(tbody,'tr')
+    add(tr,'td',label)
+    for(const p of rows){
+      const cell=add(tr,'td')
+      if(label==='Access')button(cell,p.plan,()=>sources(p),'sub')
+      else cell.textContent=label==='Weighted'?(p.score===null?'—':p.score+'%'):state.needs.length?(state.needs.length-p.gaps.length)+'/'+state.needs.length:'—'
+    }
+  }
+  for(const k of new Set([...state.needs,...Object.keys(names)])){
+    const row=add(tbody,'tr')
+    add(row,'td',names[k],state.needs.includes(k)?'good':'')
+    for(const p of rows){
+      const ok=p.proof[k]
+      const b=button(add(row,'td'),ok?'✓':'—',()=>evidence(p,k),ok?'good':'sub')
+      b.setAttribute('aria-label',[p.name,names[k],ok?'documented':'unverified'].join(' · '))
+    }
+  }
+  wrap.scrollTo(...offsets)
+}
+function pair(){
+  const a=current(),b=rows.find(p=>p.id===state.other)
+  dialog(a.name+' vs.')
+  const choice=add(body,'select')
+  choice.setAttribute('aria-label','Second platform')
+  for(const p of rows.filter(p=>p!==a))add(choice,'option',p.name).value=p.id
+  choice.value=b.id
+  choice.onchange=()=>{state.other=choice.value;render();pair();$('#body select').focus()}
+  costTable(a,b)
+  const table=add(body,'table'),head=add(table,'tr')
+  for(const t of ['Compare',a.name,b.name])add(head,'th',t)
+  const line=(name,fn)=>{
+    const tr=add(table,'tr')
+    add(tr,'td',name)
+    for(const p of [a,b])fn(add(tr,'td'),p)
+  }
+  line('Access',(td,p)=>{add(td,'strong',p.plan);add(td,'p',p.terms);button(td,'Sources ↗',()=>sources(p),'sub')})
+  line('Check first',(td,p)=>td.textContent=p.caveat)
+  line('Weighted',(td,p)=>td.textContent=p.score===null?'—':p.score+'%')
+  for(const k of new Set([...state.needs,...Object.keys(names)])){
+    line(names[k],(td,p)=>{
+      if(!p.proof[k]){add(td,'span','Check with vendor','sub');return}
+      const [i,why]=p.proof[k]
+      source(td,p,i,why)
+    })
+  }
+}
+function method(){
+  dialog('How to read the map')
+  for(const text of [
+    'Each numbered cluster is one platform in shortlist order. Each colored bar counts documented checks out of six. Use Evidence to see the individual checks and sources.',
+    'Your selected must-haves count first. A question mark means the reviewed sources did not verify the feature. It can still exist. A check may depend on plan, region, account permissions or setup.',
+    'Weighted coverage averages the three category fractions using your sliders, rounded to the nearest percent. Ties use alphabetical order. Zero weights disable this tie-break. Specific needs such as WhatsApp only affect the must-have count.',
+    'Weights of 3, 2 and 5 give team operations half of the weighted percentage. These numbers measure documentation coverage. They cannot predict task success, speed or days without intervention.',
+    'AI Agent Store maintains this comparison, sells AI Agent Teams and chose the initial team scenario. Other tasks can favor other platforms. Prices refer to example access paths. Confirm usage, overages and eligibility before choosing.',
+    'Reviewed '+data.reviewed+'. Vendor documentation and field trials are separate. Submitted runs do not affect rank.']){
+      add(body,'p',text)
+    }
+  button(body,'See all checks',()=>{modal.close();state.view='table';render()},'bright')
+}
+function trial(){
+  const p=current(),j=job()
+  dialog('Try it · '+p.name)
+  add(body,'h2',j[1])
+  add(body,'p',j[5])
+  add(body,'p','Use a sandbox and synthetic data. Keep payments and external sending disabled. Repeat for three days with one input change. Log elapsed time, every intervention and actual usage charges. Stop on any unapproved action.')
+  const runs=data.runs.filter(r=>r.platform===p.id&&r.job===state.job)
+  add(body,'h2',runs.length+' submitted runs')
+  for(const r of runs){
+    const link=add(body,'a',r.date+' · '+r.outcome+' ↗')
+    link.href=r.evidence
+  }
+  if(!runs.length)add(body,'p','No hands-on result has been submitted for this combination.')
+  button(body,'Download trial worksheet ↓',()=>save(p.id+'-'+j[0]+'.json',{platform:p.id,job:j[0],instructions:j[5],requirements:state.needs,plan:'',region:'',date:'',days:[],outcome:'',evidence:''}),'bright')
+}
+
+function costTable(a,b){
+  add(body,'h2','What would a month cost?')
+  add(body,'p','Enter USD per subscription or seat, how many you need and total monthly extras such as AI overages. Include existing license costs only if relevant. Free entry assumes your tasks fit the allowance.')
+  const grid=add(body,'div','','estimate')
+  for(const p of [a,b]){
+    const box=add(grid,'div')
+    add(box,'strong',p.name)
+    const fields=['Base USD','Subscriptions','Extras USD'].map((label,i)=>{
+      const wrap=add(box,'label',label)
+      const input=add(wrap,'input')
+      input.type='number'; input.min=i===1?'1':'0';input.step=i===1?'1':'.01'
+      input.placeholder='Enter cost'
+      input.value=[p.exampleUsd??'',1,0][i]
+      return input
+    })
+    const note=add(box,'p','','good')
+    function update(){
+      const cost=costEstimate(...fields.map(f=>f.value))
+      note.textContent=cost?'$'+cost.month.toFixed(2)+'/mo · $'+cost.day.toFixed(2)+'/day':'Check all three inputs'
+    }
+    fields.forEach(f=>f.oninput=update)
+    update()
+  }
+  add(body,'p','30-day estimate. Subscription count depends on your plan and workload. Pricing edits stay in this dialog. Changing platforms resets them.','sub')
+}
+
+// Orthographic projection. Each bar spans a third of a platform lane.
+const plot=$('#plot')
+let yaw=.37, pitch=.53, dragging
+function paint(){
+  const w=plot.clientWidth,h=plot.clientHeight
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+  const n=rows.length, middle=(n-1)/2
+  const scale=Math.min((w-32)/(n*ca+1.94*Math.abs(sa)),(h-68)/(3.65*cp+(n*Math.abs(sa)+1.94*ca)*sp))
+  const project=([x,y,z])=>[w/2+(x*ca+z*sa)*scale,h/2+12+((1.67-y)*cp+(z*ca-x*sa)*sp)*scale]
+  const points=ps=>ps.map(v=>project(v).join(',')).join(' ')
+  const line=(a,b,color='#9087ca47',width=1)=>'<polyline points="'+points([a,b])+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>'
+  const face=(ps,color,opacity=1,stroke='#ffffff28')=>'<polygon points="'+points(ps)+'" fill="'+color+'" fill-opacity="'+opacity+'" stroke="'+stroke+'" stroke-width=".7"/>'
+  const label=(x,y,t,c,s)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="620" text-anchor="middle" fill="'+c+'">'+escapeText(t)+'</text>'
+  const edge=n/2,back=-.97,front=.97,side=sa>0?-edge:edge
+  let out='<defs>'+tones.map((c,i)=>'<linearGradient id="glass'+i+'" x2="0" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".16"/></linearGradient>').join('')+'</defs>'
+  for(let i=0;i<130;i++){
+    const x=(i*371.123%w),y=(i*i*29.31%h)
+    out+='<circle cx="'+x+'" cy="'+y+'" r=".8" fill="#c6bdff" opacity="'+(.07+(i%5)*.035)+'"/>'
+  }
+  out+=face([[-edge,0,back],[edge,0,back],[edge,0,front],[-edge,0,front]],'#292645',.76)
+  for(let i=0;i<=n;i++)out+=line([i-edge,0,front],[i-edge,0,back])+line([i-edge,0,back],[i-edge,3.54,back],'#9898ff16')
+  for(let j=0;j<=6;j++){
+    const y=j*.59
+    out+=line([-edge,y,back],[edge,y,back],'#aea0ff2c')+line([side,y,front],[side,y,back],'#aea0ff26')
+    const [x,t]=project([side,y,back])
+    if(j%2===0)out+=label(x+(sa>0?-8:8),t+3,String(j),'#9f9cb9',10)
+  }
+  const bars=[]
+  let marker=''
+  rows.forEach((p,k)=>{
+    const x=k-middle,active=p.id===state.id
+    if(active)out+=face([[x-.5,0,back],[x+.5,0,back],[x+.5,0,front],[x-.5,0,front]],'#9d86ff',.26,'#d4caff')
+    const [a,b]=project([x,0,1.15])
+    out+='<g data-id="'+p.id+'"><circle cx="'+a+'" cy="'+(b+6)+'" r="10" fill="'+(active?'#e4dfff':'#282944')+'"/>'+label(a,b+10,String(k+1),active?'#18132e':'#d9d3ff',11)+'</g>'
+    let top=h,at=0
+    p.counts.forEach((count,j)=>{
+      const z=(j-1)*.56,mid=x+(j-1)*.084*Math.sign(yaw||1),y=Math.max(.035,count*.59)
+      const l=mid-.083,r=mid+.083,f=z+.148,b=z-.148,s=sa>0?l:r
+      const color=tones[j]
+      const [tx,ty]=project([mid,y,z])
+      if(ty<top){top=ty;at=tx}
+      const grad='url(#glass'+j+')'
+      const title=p.name+' · '+data.groups[j].label+' · '+count+'/6'
+      const content=face([[s,0,b],[s,0,f],[s,y,f],[s,y,b]],grad,.55,color+'55')+
+        face([[l,0,f],[r,0,f],[r,y,f],[l,y,f]],grad,.92,color+'85')+
+        face([[l,y,f],[r,y,f],[r,y,b],[l,y,b]],color,1,'#ffffff82')
+      let ticks=''
+      for(let m=1;m<count;m++)ticks+=line([l,m*.59,f],[r,m*.59,f],'#060b245c',1)
+      bars.push({depth:z*ca-mid*sa,svg:'<g data-id="'+p.id+'" opacity="'+(active?1:.84)+'"><title>'+escapeText(title)+'</title>'+content+ticks+'</g>'})
+    })
+    if(active){
+      const size=w<470?11:13,ww=p.name.length*size*.57+26
+      const cx=Math.max(ww/2+3,Math.min(w-ww/2-3,at)),cy=Math.max(16,top-34)
+      marker='<path d="M'+cx+' '+(cy+12)+' L'+at+' '+(top-5)+'" stroke="#ded6ff"/><rect x="'+(cx-ww/2)+'" y="'+(cy-14)+'" width="'+ww+'" height="27" rx="8" fill="#282445" stroke="#c7b5ff"/>'+label(cx,cy+4,p.name,'#ffffff',size)
+    }
+  })
+  plot.innerHTML=out+bars.sort((a,b)=>a.depth-b.depth).map(o=>o.svg).join('')+marker
+}
+function rotate(a,b){
+  yaw=Math.max(-.99,Math.min(.99,a))
+  pitch=Math.max(.18,Math.min(1.09,b))
+  paint()
+}
+plot.onpointerdown=e=>{
+  dragging={x:e.clientX,y:e.clientY,a:yaw,b:pitch,id:e.target.closest('[data-id]')?.dataset.id}
+  plot.setPointerCapture(e.pointerId)
+}
+plot.onpointermove=e=>{
+  if(!dragging)return
+  const dx=e.clientX-dragging.x,dy=e.clientY-dragging.y
+  if(Math.abs(dx)+Math.abs(dy)>4){dragging.id=null;rotate(dragging.a+dx*.008,dragging.b+dy*.007)}
+}
+plot.onpointerup=()=>{const id=dragging?.id;dragging=null;if(id)pick(id)}
+plot.onpointercancel=()=>{dragging=null}
+plot.onkeydown=e=>{
+  const delta={ArrowRight:[.08,0],ArrowLeft:[-.08,0],ArrowDown:[0,.08],ArrowUp:[0,-.08]}[e.key]
+  if(delta){e.preventDefault();rotate(yaw+delta[0],pitch+delta[1])}
+}
+$('#center').onclick=()=>rotate(.37,.53)
+new ResizeObserver(()=>{if(plot.clientWidth)paint()}).observe(plot)
+
+setup()
+render()</script></body></html>

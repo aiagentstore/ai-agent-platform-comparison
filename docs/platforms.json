@@ -53,7 +53,7 @@
         2,
         5
       ],
-      "Ask a lead to assign a sample price check to a researcher. Withhold the currency. Who asks for it, and can you trace the handoff the next morning?"
+      "Ask a lead to assign a sample price check to a researcher. Withhold the currency. Can you find and answer the question without opening each chat? Ask for a way to prevent a repeat. Track the proposal and verify the corrected comparison. Record review minutes and how many conversations you opened."
     ],
     [
       "watch",
@@ -138,8 +138,8 @@
       ],
       "plan": "$199/mo · Starter",
       "terms": "Weekly AI, voice and proxy allowance on one computer. Example of 10+ light-duty agents. Browser work lowers concurrency. Optional top-ups.",
-      "why": "A lead can assign work and check results. Ask Voice Manager what changed or listen to a briefing. Private Observers summarize agent conversations daily.",
-      "caveat": "Set permissions and schedules first. Account manager can handle routine operations. Review which decisions still require you.",
+      "why": "Review blockers and suggestions across your team without reading every chat. Ask Voice Manager who needs a decision.",
+      "caveat": "Agents must flag issues. Set escalation rules and check results. Review Account manager permissions before delegating decisions.",
       "proof": {
         "away": [
           0,
@@ -195,11 +195,11 @@
         ],
         "block": [
           1,
-          "Review, comment on and resolve owner blockers in one queue."
+          "Agents across the team can flag a decision they need from you. In Blockers, review the supporting details, comment and resolve the request."
         ],
         "digest": [
           0,
-          "Private Observers summarize manager conversations and decisions daily."
+          "Private Observers can flag risks and summarize decisions in a selected manager’s conversations with agents. They can miss important details."
         ],
         "channel": [
           1,
@@ -210,7 +210,34 @@
           "Connect a supported WhatsApp account."
         ]
       },
-      "exampleUsd": 199
+      "exampleUsd": 199,
+      "workflow": {
+        "job": "team",
+        "question": "How can I manage multiple AI agents without reading every chat?",
+        "value": "Let a lead check routine work. Start with two lists across your account so you can separate stalled tasks from ideas that can wait.",
+        "steps": [
+          {
+            "title": "Blockers · Who is waiting on me?",
+            "action": "A researcher flags a supplier quote with no currency. Open the unresolved item, check the source, confirm USD and resolve it. Check that the comparison resumed."
+          },
+          {
+            "title": "Suggestions · What could we improve?",
+            "action": "An analyst proposes flagging missing currencies on import. Compare the agent’s estimates of impact, ease and risk. Discuss a test on five sample quotes, accept it with instructions or deny it."
+          },
+          {
+            "title": "Accepted · Did it work?",
+            "action": "Check delivery and the agent’s progress on the accepted suggestion. Inspect the sample results before expanding the change."
+          },
+          {
+            "title": "Briefings · What else changed?",
+            "action": "Ask Voice Manager which decisions still need you. It can consult accessible tasks, conversations and blockers. Open the relevant thread if the answer needs context."
+          }
+        ],
+        "limits": "Agents must raise blockers and suggestions. A quiet queue can miss problems. Verify important outcomes directly.",
+        "source": 1,
+        "guide": "https://github.com/aiagentstore/ai-agent-hosting-finder/blob/main/AI-AGENT-TEAMS.md#decisions-and-improvements",
+        "reviewed": "2026-12-26"
+      }
     },
     {
       "id": "dots",

@@ -104,6 +104,7 @@ i{border-radius:3px;background:var(--tone);width:9px;height:9px;display:inline-b
 #rank .dim{color:#bdc0d6}
 #card{background:linear-gradient(155deg,#1d2232,#131421 38%);border-color:#90f3d731}
 #card h3{margin:6px 0 10px;font-size:24px}
+#card .example{color:var(--mint);font-size:13px;padding:6px 0}
 #card h2{margin:15px 0 7px}
 #card .check,.fact{display:flex;gap:9px;width:100%;align-items:center;font-size:13px;padding:4px 0;text-align:left}
 .check span{margin-left:auto;color:var(--soft);font-size:11px}
@@ -119,7 +120,7 @@ footer{gap:16px;padding:20px 0;flex-wrap:wrap}
 footer span{gap:12px;flex-wrap:wrap}
 dialog{background:#181927;padding:28px;color:inherit;width:min(670px,95vw);max-height:88dvh}
 dialog::backdrop{background:#060611c9;backdrop-filter:blur(7px)}
-#close{float:right;width:30px;font-size:22px}
+#close{float:right;margin-left:12px;width:30px;font-size:22px}
 #body h3{margin:0 28px 14px 0}
 #body p,#body h2,#body .bright{margin:12px 0}
 #body label{font-size:14px;display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}

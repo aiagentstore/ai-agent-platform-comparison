@@ -28,6 +28,25 @@ test('every check has a platform-specific citation and note',()=>{
     }
   }
 })
+test('worked examples have sources and cannot change coverage or rank',()=>{
+  const without=structuredClone(data)
+  for(const p of without.platforms)delete p.workflow
+  for(const p of data.platforms){
+    const w=p.workflow
+    if(!w)continue
+    assert(data.jobs.some(j=>j[0]===w.job))
+    assert(w.question&&w.value&&w.limits&&w.steps.length)
+    for(const step of w.steps)assert(step.title&&step.action)
+    assert.match(w.reviewed,/^\d{4}-\d{2}-\d{2}$/)
+    assert(Number.isInteger(w.source))
+    https(p.sources[w.source])
+    https(w.guide)
+  }
+  for(const job of data.jobs){
+    const rank=d=>evaluate(d,job[3].split(' '),job[4]).map(({id,counts,gaps,score})=>({id,counts,gaps,score}))
+    assert.deepEqual(rank(data),rank(without))
+  }
+})
 test('every task can be restored without changing requirements',()=>{
   slugs(data.jobs.map(j=>j[0]))
   for(const j of data.jobs){

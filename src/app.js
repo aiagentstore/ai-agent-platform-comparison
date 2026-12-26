@@ -19,8 +19,11 @@ function button(parent,text,fn,cls=''){
   return node
 }
 function source(parent,p,i,label){
+  externalLink(parent,p.sources[i],label)
+}
+function externalLink(parent,url,label){
   const a=add(parent,'a',label+' ↗')
-  a.href=p.sources[i]
+  a.href=url
   a.target='_blank'
   a.rel='noopener noreferrer'
 }
@@ -167,6 +170,7 @@ function card(){
   score.title='How priorities affect the ranking'
   add(wrap,'h3',p.name)
   add(wrap,'p',p.why)
+  if(p.workflow?.job===state.job)button(wrap,'See a worked example →',()=>workflow(p),'example')
   add(wrap,'h2',state.needs.length?'Your requirements':'Category coverage')
   for(const k of state.needs){
     const ok=!!p.proof[k],b=button(wrap,'',()=>evidence(p,k),'check')
@@ -181,6 +185,20 @@ function card(){
   add(wrap,'p',p.caveat)
   button(wrap,'Compare side by side',pair,'bright')
   button(wrap,'Try this task ↗',trial,'outline')
+}
+function workflow(p){
+  const w=p.workflow
+  dialog(w.question)
+  add(body,'div',p.name+' · Example only · Excluded from scoring','eyebrow')
+  add(body,'p',w.value)
+  for(const step of w.steps){
+    add(body,'h2',step.title)
+    add(body,'p',step.action)
+  }
+  add(body,'p',w.limits)
+  add(body,'p','Reviewed '+w.reviewed+' · Vendor documentation and publisher UI review','sub')
+  source(body,p,w.source,'Vendor features')
+  externalLink(body,w.guide,'Workflow guide and limits')
 }
 function sources(p){
   dialog(p.name)

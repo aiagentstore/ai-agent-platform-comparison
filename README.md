@@ -1,12 +1,14 @@
-# AI agent platform comparison
+# AI Agent Platform Comparison
 
-**Agent Scope** helps you choose an always-on agent for a specific job. Compare AI Agent Teams, OpenAI Dots, Claude Duet, Grok Bot, Google Gemini agent, Meta Muse and Microsoft Copilot Cowork.
+**[Open the interactive 3D comparison →](https://aiagentstore.github.io/ai-agent-platform-comparison/)**
+
+Choose a task and compare AI Agent Teams, OpenAI Dots, Claude Duet, Grok Bot, Google Gemini agent, Meta Muse and Microsoft Copilot Cowork.
 
 [Open the standalone file](docs/index.html) · [Get the data](docs/platforms.json) · [Run a three-day trial](trials/README.md)
 
-Download `docs/index.html` and open it in your browser. GitHub displays the source when you browse the file. The entire explorer works offline. No install, account, API key, analytics or remote assets are required. Evidence links open the vendor’s site.
+For offline use, download `docs/index.html` and open it in your browser. GitHub displays the source when you browse the file. The entire explorer works offline. No install, account, API key, analytics or remote assets are required. Evidence links open the vendor’s site.
 
-![3D comparison with selected requirements and pricing](docs/preview.png)
+[![3D comparison with selected requirements and pricing](docs/preview.png)](https://aiagentstore.github.io/ai-agent-platform-comparison/)
 
 ## Start with the work
 
@@ -31,6 +33,6 @@ AI Agent Store maintains this comparison and sells AI Agent Teams. The opening t
 
 ## Contribute
 
-Use Node.js 22 or newer. Edit [platforms.json](docs/platforms.json), run `node build.mjs`, then `node --test`. Commit both source and regenerated HTML. The [contribution guide](CONTRIBUTING.md) explains evidence and test conventions.
+Use Node.js 22 or newer. Edit [platforms.json](docs/platforms.json), run `node build.mjs`, then `node --test`. Commit both source and regenerated HTML. GitHub Pages publishes the `docs` folder automatically when changes reach `main`. The [contribution guide](CONTRIBUTING.md) explains evidence and test conventions.
 
 [MIT license](LICENSE)

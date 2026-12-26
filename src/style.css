@@ -107,3 +107,6 @@ td button{min-width:36px;font-size:15px}
 .estimate input{background:#0e101d;border:1px solid var(--line);border-radius:6px;max-width:48%;min-width:0;padding:6px;color:white;cursor:text}
 @media(max-width:550px){#body .estimate label{display:block}.estimate input{display:block;max-width:100%;width:100%}.estimate{gap:5px}}
 #plot text{pointer-events:none;user-select:none}
+
+@media(max-width:850px) and (min-width:761px){.brand{font-size:18px}.tools button{padding:9px 10px}}
+@media(max-width:400px){.brand{font-size:16px;gap:6px}.brand svg{width:26px}.tools button{padding:8px;font-size:12px}footer span{flex-wrap:wrap}}

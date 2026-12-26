@@ -82,3 +82,14 @@ test('standalone page embeds the current dataset and omits remote scripts',()=>{
   assert(html.includes(JSON.stringify(data).replaceAll('<','\\u003c')))
   assert(!/<script[^>]+ src=|<link /i.test(html))
 })
+
+test('comparison has the same title on GitHub, on the page and in link previews',()=>{
+  const html=readFileSync('docs/index.html','utf8')
+  const readme=readFileSync('README.md','utf8')
+  const name='AI Agent Platform Comparison'
+  assert.equal(readme.split('\n')[0],'# '+name)
+  assert(html.includes('<title>'+name+'</title>'))
+  assert(html.includes('<h1>'+name+'</h1>'))
+  assert(html.includes('property="og:title" content="'+name+'"'))
+  assert(readme.includes('https://aiagentstore.github.io/ai-agent-platform-comparison/'))
+})

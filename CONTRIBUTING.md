@@ -1,4 +1,4 @@
-# Updating Agent Scope
+# Updating AI Agent Platform Comparison
 
 Start with a dated primary source for the specific product. Share the access tier, country limits and your affiliation. Vendor pages document availability. Report hands-on observations separately using the [trial protocol](trials/README.md).
 

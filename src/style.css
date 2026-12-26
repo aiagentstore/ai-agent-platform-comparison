@@ -29,7 +29,55 @@ p{color:#c3c4d7;font-size:13px}
 .layout{display:grid;grid-template-columns:clamp(232px,19vw,294px) minmax(0,1fr) clamp(270px,22vw,340px);gap:14px}
 aside,article,section,dialog{background:#131421;border:1px solid var(--line);border-radius:19px;min-width:0}
 aside,article,#grid{padding:clamp(15px,1.42vw,24px)}
-select{width:100%;padding:11px 9px;margin:12px 0 9px;border:1px solid #ffffff25;background:#212237;color:white;font-size:14px;text-overflow:ellipsis}
+select{
+  appearance:none;width:100%;min-width:0;min-height:44px;margin:10px 0;
+  padding:11px 38px 11px 13px;border:1px solid #494b67;border-radius:11px;
+  background:#202236 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%238ff2d7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center no-repeat;
+  color:var(--text);font-size:14px;line-height:1.35;white-space:normal;
+}
+select:hover{border-color:#8384a8;background-color:#272942}
+select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+option{background:#1b1d30;color:var(--text)}
+@supports (appearance:base-select){
+  select,select::picker(select){appearance:base-select}
+  select{display:flex;align-items:center}
+  select::picker-icon,option::checkmark{display:none}
+  select:open{border-color:var(--mint);background-color:#202b39;box-shadow:0 0 0 3px #8ff2d714;outline:none}
+  select::picker(select){
+    background:#191b2c;color:var(--text);padding:5px;margin-block:6px;
+    border:1px solid #484b67;border-radius:14px;box-shadow:0 14px 36px #05061399;
+    max-height:min(65dvh,410px);scrollbar-width:thin;scrollbar-color:#555978 transparent;
+  }
+  #job::picker(select){min-width:max(anchor-size(width),min(290px,86vw))}
+  select:open{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 10 4.5-4.5 4.5 4.5' fill='none' stroke='%238ff2d7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  option{
+    border-radius:8px;display:flex;align-items:center;gap:14px;justify-content:space-between;
+    padding:10px 11px;min-height:42px;font-size:14px;line-height:1.4;font-weight:500;
+    background:transparent;white-space:normal;cursor:pointer;
+  }
+  option:hover,option:focus-visible{background:#2d304a}
+  option:focus-visible{outline:1px solid #b59aff;outline-offset:-1px}
+  option:checked{background:#203a3e;color:var(--mint);font-weight:620}
+  option:checked::after{
+    content:"";width:10px;height:5px;margin-right:3px;flex-shrink:0;
+    border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);
+  }
+}
+/* Let long task names wrap even when the OS draws a single-line select. */
+.taskSelect span{display:none}
+@supports not (appearance:base-select){
+  @media (forced-colors:none){
+    .taskSelect{display:grid;align-items:stretch}
+    .taskSelect>*{grid-area:1/1}
+    .taskSelect span{display:block;align-self:center;z-index:1;pointer-events:none;padding:22px 39px 22px 14px;line-height:1.35;font-weight:550}
+    #job{color:transparent;height:auto;align-self:stretch}
+  }
+}
+@media(max-width:760px){select,.taskSelect span{font-size:16px}}
+@media(forced-colors:active){
+  select{appearance:auto;background-image:none;padding-inline:10px}
+  select::picker(select){appearance:auto}
+}
 #description{margin-bottom:20px}
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 20px}
 #chips button{font-size:12px;padding:4px 8px;color:#ddd5ff;background:#26233d;border:1px solid #b39afb21;display:flex;align-items:center;gap:6px;text-align:left}
@@ -77,7 +125,14 @@ dialog::backdrop{background:#060611c9;backdrop-filter:blur(7px)}
 #body label{font-size:14px;display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
 #body input{accent-color:var(--mint)}
 #body a,.fact{font-size:13px;margin:6px 10px 6px 0}
-#body select{width:auto;max-width:100%}
+#body .compareChoice{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 34px 18px 0}
+#body .compareChoice h3{margin:0}
+#body .compareChoice select{flex:1 1 210px;max-width:290px;margin:0}
+@media(max-width:550px){
+  #body .compareChoice{display:block;margin-right:0}
+  #body .compareChoice h3{margin:0 30px 12px 0}
+  #body .compareChoice select{max-width:none}
+}
 #grid{grid-column:2/-1}
 #grid p{margin:10px 0}
 .scroll{overflow:auto;max-height:64vh}

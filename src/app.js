@@ -126,6 +126,7 @@ function render(best=false){
   if(best){state.id=rows[0].id;state.other=rows[1].id}
   history.replaceState(null,'',encodeState(state))
   $('#job').value=state.job
+  $('.taskSelect span').textContent=job()[1]
   $('#description').textContent=job()[2]
   const chips=$('#chips')
   chips.replaceChildren()
@@ -218,7 +219,9 @@ function matrix(){
 function pair(){
   const a=current(),b=rows.find(p=>p.id===state.other)
   dialog(a.name+' vs.')
-  const choice=add(body,'select')
+  const heading=add(body,'div','','compareChoice')
+  heading.append(body.querySelector('h3'))
+  const choice=add(heading,'select')
   choice.setAttribute('aria-label','Second platform')
   for(const p of rows.filter(p=>p!==a))add(choice,'option',p.name).value=p.id
   choice.value=b.id
